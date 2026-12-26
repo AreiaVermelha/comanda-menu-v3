@@ -112,7 +112,7 @@ export const Check = ({ id, check, setCheck, products = [], checkProduct = false
                 />
             </label>
 
-            {serveice_change ? (
+            {(serveice_change && check["pay_form"] != "cash") ? (
                 <>
                     <h2 className="text-center text-slate-900 font-bold text-[22px]">
                         Consumo: <span className="text-slate-500">R$ {parseFloat(check.total_value).toFixed(2).replace(".", ",")}</span>
@@ -128,7 +128,7 @@ export const Check = ({ id, check, setCheck, products = [], checkProduct = false
                             <h2 className="text-center text-slate-900 font-bold text-[22px]">
                                 Consumo: <span className="text-slate-500">R$ {parseFloat(check.total_value).toFixed(2).replace(".", ",")}</span>
                             </h2>
-                            <h2 className="mt-8 flex flex-col text-center text-slate-900 font-bold text-[28px]">
+                            <h2 className="flex flex-col text-center text-slate-900 font-bold text-[28px]">
                                 10% de desconto <span className="text-slate-500">
                                     R$ {parseFloat(check.total_value * 0.9).toFixed(2).replace(".", ",")}
                                 </span>
